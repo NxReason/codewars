@@ -1,30 +1,26 @@
-function merge(nums1, m, nums2, n) {
-  m--;
-  n--;
-  while (m >= 0 || n >= 0) {
-    let out_index = m + n + 1;
-    if (m === -1) {
-      nums1[out_index] = nums2[n];
-      n--;
-      continue;
-    }
-    if (n === -1) {
-      nums1[out_index] = nums1[m];
-      m--;
-      continue;
-    }
-
-    if (nums1[m] > nums2[n]) {
-      nums1[out_index] = nums1[m];
-      m--;
-    } else {
-      nums1[out_index] = nums2[n];
-      n--;
-    }
-  }
+function TreeNode(val, left, right) {
+  this.val = val === undefined ? 0 : val;
+  this.left = left === undefined ? null : left;
+  this.right = right === undefined ? null : right;
 }
 
-let val1 = [1, 2, 3, 0, 0, 0];
-let val2 = [2, 5, 6];
-merge(val1, 3, val2, 3);
-console.log(val1);
+function sortedArrayToBST(nums) {
+  if (nums.length === 0) return null;
+
+  const center = Math.floor(nums.length / 2);
+  const root = new TreeNode(nums[center]);
+
+  root.left = sortedArrayToBST(nums.slice(0, center), root);
+  root.right = sortedArrayToBST(nums.slice(center + 1), root);
+
+  return root;
+}
+
+console.log(sortedArrayToBST([-10, -3, 0, 5, 9]));
+
+// const values = [4];
+// const center = Math.floor(values.length / 2);
+// console.log(values[center]);
+
+// console.log(values.slice(0, center));
+// console.log(values.slice(center));

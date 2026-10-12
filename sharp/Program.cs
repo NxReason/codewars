@@ -1,33 +1,33 @@
 ﻿TreeNode tn = new(
   1,
-  null,
-  new TreeNode(2, new TreeNode(3), null)
+  new TreeNode(2),
+  new TreeNode(2, new TreeNode(3), new TreeNode(3, new TreeNode(4), new TreeNode(4)))
 );
 
-var res = Solution.InorderTraversal(tn);
-foreach (int val in res)
-{
-  Console.WriteLine(val);
-}
+Console.WriteLine(Solution.IsBalanced(tn));
+
+Console.WriteLine(Solution.Depth(tn, 0));
 
 public class Solution
 {
-  public static IList<int> InorderTraversal(TreeNode root)
+  public static bool IsBalanced(TreeNode? root)
   {
-    List<int> result = new();
+    if (root == null) return true;
 
-    TraversalRec(root, result);
+    if (Math.Abs(Depth(root.left, 1) - Depth(root.right, 1)) > 1) return false;
 
-    return result;
+    return IsBalanced(root.left) && IsBalanced(root.right);
   }
 
-  public static void TraversalRec(TreeNode node, IList<int> acc)
+  public static int Depth(TreeNode? node, int current)
   {
-    if (node == null) return;
+    if (node == null) return current;
 
-    if (node.left != null) TraversalRec(node.left, acc);
-    acc.Add(node.val);
-    if (node.right != null) TraversalRec(node.right, acc);
+    int depthLeft = Depth(node.left, current + 1);
+    int depthRight = Depth(node.right, current + 1);
+    int maxBranch = Math.Max(depthLeft, depthRight);
+
+    return maxBranch;
   }
 }
 
